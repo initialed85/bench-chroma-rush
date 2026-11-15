@@ -663,8 +663,9 @@ const addShake = (m) => { G.shake = Math.min(46, G.shake + m); };
 /* Screen shake is scaled at the ONE draw site that moves the camera, so this single knob retunes
  * every source (17 addShake call sites: hits, deaths, shockwaves, boss phases, dashes). Measured
  * with tools/shake.mjs: at 1 the camera jitter was p50 24 px / p90 40 px / peak 46 px, and 91% of
- * frames carried some shake - a constant rattle that made aiming hard. 0.5 halves it. */
-const SHAKE_SCALE = 0.5;
+ * frames carried some shake - a constant rattle that made aiming hard. 0.5 halves it; 0.25
+treats the halved shake as the new baseline and halves again (2026-07). */
+const SHAKE_SCALE = 0.25;
 
 function damageEnemy(e, dmg, ang, fromX, fromY) {
   if (e.hp <= 0) return;
